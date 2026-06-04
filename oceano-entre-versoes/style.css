@@ -1,0 +1,604 @@
+/* ============================================================
+   O OCEANO ENTRE VERSÕES — style.css
+   Identidade visual: cinematográfica, minimalista, atmosférica
+============================================================ */
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Paleta principal */
+  --bg:          #050816;
+  --deep-blue:   #0F172A;
+  --text:        #E2E8F0;
+  --light:       #CFE8FF;
+  --glow:        #7DD3FC;
+  --muted:       rgba(226, 232, 240, 0.45);
+  --very-muted:  rgba(226, 232, 240, 0.18);
+
+  /* Tipografia */
+  --font-title: 'Cormorant Garamond', Georgia, serif;
+  --font-body:  'Inter', system-ui, sans-serif;
+
+  /* Transições */
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:   cubic-bezier(0.4, 0, 1, 1);
+
+  /* Layout */
+  --max-w: 680px;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.75;
+  overflow: hidden;         /* Tela cheia; rolagem controlada por JS */
+  width: 100vw;
+  height: 100dvh;
+  height: 100vh;
+}
+
+/* ---------- CANVAS DE PARTÍCULAS ---------- */
+.particle-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- TELAS / SCREENS ---------- */
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s var(--ease-soft);
+  z-index: 1;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ---------- TELA DE INTRODUÇÃO ---------- */
+#intro {
+  background: var(--bg);
+  flex-direction: column;
+  text-align: center;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.2rem, 4vw, 2rem);
+  padding: 2rem;
+  max-width: var(--max-w);
+  animation: fadeUp 1.8s var(--ease-soft) both;
+}
+
+.intro-label {
+  font-family: var(--font-body);
+  font-size: clamp(0.65rem, 1.8vw, 0.78rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.intro-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.6rem, 8vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.intro-title em {
+  font-style: italic;
+  color: var(--light);
+}
+
+.intro-subtitle {
+  font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+  color: var(--muted);
+  max-width: 360px;
+  text-align: center;
+}
+
+/* Botão principal */
+.btn-start {
+  position: relative;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 0.5rem;
+}
+
+.btn-text {
+  display: block;
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 2vw, 0.82rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--glow);
+  padding-bottom: 0.5rem;
+  transition: color 0.4s;
+}
+
+.btn-start:hover .btn-text {
+  color: var(--light);
+}
+
+.btn-line {
+  display: block;
+  height: 1px;
+  background: var(--glow);
+  width: 0;
+  transition: width 0.6s var(--ease-soft);
+}
+
+.btn-start:hover .btn-line {
+  width: 100%;
+}
+
+.intro-warn {
+  font-size: 0.72rem;
+  color: var(--very-muted);
+  letter-spacing: 0.04em;
+  margin-top: -0.5rem;
+}
+
+/* ---------- CAPÍTULOS ---------- */
+.chapter {
+  background: transparent;
+  padding: 0 1.5rem;
+}
+
+.chapter-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-w);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.2rem, 4vw, 2rem);
+  padding: clamp(2rem, 8vw, 4rem) 0;
+}
+
+/* Número do capítulo */
+.chapter-number {
+  font-family: var(--font-title);
+  font-size: clamp(0.7rem, 2vw, 0.85rem);
+  letter-spacing: 0.4em;
+  color: var(--very-muted);
+  text-transform: uppercase;
+}
+
+/* Título do capítulo */
+.chapter-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.2rem, 7vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+  min-height: 1.1em;   /* Reserva espaço durante typewriter */
+}
+
+/* Corpo do capítulo */
+.chapter-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 3vw, 1.6rem);
+}
+
+.line {
+  font-size: clamp(0.9rem, 2.5vw, 1.06rem);
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.9s var(--ease-soft), transform 0.9s var(--ease-soft);
+  line-height: 1.85;
+}
+
+.line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.line.italic {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: clamp(1rem, 2.8vw, 1.2rem);
+  color: var(--light);
+}
+
+/* Botão "continuar" */
+.btn-next {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--very-muted);
+  color: var(--very-muted);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding-bottom: 0.3rem;
+  opacity: 0;
+  transition: color 0.4s, border-color 0.4s, opacity 0.8s var(--ease-soft);
+  margin-top: 0.5rem;
+}
+
+.btn-next.visible {
+  opacity: 1;
+}
+
+.btn-next:hover {
+  color: var(--glow);
+  border-color: var(--glow);
+}
+
+/* ---------- EFEITO TYPEWRITER ---------- */
+.typewriter::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 0.8em;
+  background: var(--glow);
+  margin-left: 3px;
+  vertical-align: middle;
+  animation: blink 0.9s step-end infinite;
+}
+
+.typewriter.done::after {
+  display: none;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ---------- TELA FINAL ---------- */
+#fim {
+  text-align: center;
+  flex-direction: column;
+}
+
+.fim-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.4rem, 4vw, 2.2rem);
+  padding: 2rem;
+  max-width: var(--max-w);
+  animation: fadeUp 1.6s var(--ease-soft) both;
+}
+
+.fim-small {
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--very-muted);
+}
+
+.fim-title {
+  font-family: var(--font-title);
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.fim-title em {
+  font-style: italic;
+  color: var(--light);
+}
+
+.fim-text {
+  font-size: clamp(0.88rem, 2.4vw, 1rem);
+  color: var(--muted);
+  line-height: 2;
+}
+
+.btn-restart {
+  background: transparent;
+  border: 1px solid var(--very-muted);
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.8rem 2rem;
+  margin-top: 1rem;
+  transition: color 0.4s, border-color 0.4s;
+}
+
+.btn-restart:hover {
+  color: var(--glow);
+  border-color: var(--glow);
+}
+
+/* ---------- CONTROLES DE ÁUDIO ---------- */
+.audio-controls {
+  position: fixed;
+  bottom: clamp(1.2rem, 4vw, 2rem);
+  right: clamp(1.2rem, 4vw, 2rem);
+  z-index: 100;
+  display: none;              /* Escondido até a jornada iniciar */
+  align-items: center;
+  gap: 0.9rem;
+  background: rgba(5, 8, 22, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--very-muted);
+  border-radius: 100px;
+  padding: 0.5rem 1rem;
+}
+
+.audio-controls.visible {
+  display: flex;
+}
+
+.audio-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s;
+  flex-shrink: 0;
+}
+
+.audio-btn:hover { color: var(--glow); }
+
+.audio-btn svg { width: 16px; height: 16px; }
+
+/* Alterna ícones play/pause */
+.audio-btn .icon-play { display: none; }
+.audio-btn .icon-pause { display: block; }
+.audio-btn.paused .icon-play { display: block; }
+.audio-btn.paused .icon-pause { display: none; }
+
+.volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-vol {
+  width: 14px;
+  height: 14px;
+  color: var(--very-muted);
+  flex-shrink: 0;
+}
+
+/* Slider de volume */
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 70px;
+  height: 2px;
+  background: var(--very-muted);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--glow);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.3);
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--glow);
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- NAVEGAÇÃO POR PONTOS ---------- */
+.chapter-nav {
+  position: fixed;
+  left: clamp(1rem, 3vw, 1.8rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.chapter-nav.visible {
+  display: flex;
+}
+
+.nav-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--very-muted);
+  cursor: pointer;
+  transition: background 0.4s, transform 0.4s;
+}
+
+.nav-dot.active {
+  background: var(--glow);
+  transform: scale(1.4);
+}
+
+.nav-dot:hover {
+  background: var(--muted);
+}
+
+/* ---------- FUNDO COM GRADIENTE ATMOSFÉRICO (por capítulo) ---------- */
+.screen.chapter[data-chapter="1"] { --chapter-hue: 210; }
+.screen.chapter[data-chapter="2"] { --chapter-hue: 220; }
+.screen.chapter[data-chapter="3"] { --chapter-hue: 230; }
+.screen.chapter[data-chapter="4"] { --chapter-hue: 200; }
+.screen.chapter[data-chapter="5"] { --chapter-hue: 240; }
+.screen.chapter[data-chapter="6"] { --chapter-hue: 210; }
+
+/* Vinheta atmosférica lateral */
+.screen.chapter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 110%, rgba(125, 211, 252, 0.04) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 60% at 80% 20%,  rgba(15, 23, 42, 0.5) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- ANIMAÇÕES GLOBAIS ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Oscilação suave de partículas (usada via JS) */
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------- TRANSIÇÃO DE TELA ---------- */
+/* Overlay de blur durante transições */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+body.transitioning::before {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ---------- SCROLL SUAVE NO CONTEÚDO INTERNO ---------- */
+/* Para capítulos muito longos em telas pequenas */
+.chapter-content {
+  overflow-y: auto;
+  max-height: calc(100dvh - 4rem);
+  max-height: calc(100vh - 4rem);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.chapter-content::-webkit-scrollbar { display: none; }
+
+/* ---------- RESPONSIVIDADE ---------- */
+
+/* Tablet e menores */
+@media (max-width: 768px) {
+  .volume-slider { width: 50px; }
+
+  .chapter-nav {
+    left: 0.8rem;
+  }
+
+  .audio-controls {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.4rem 0.8rem;
+    gap: 0.7rem;
+  }
+}
+
+/* Dispositivos pequenos */
+@media (max-width: 480px) {
+  .chapter-content {
+    padding: 1.5rem 0;
+    gap: 1.2rem;
+  }
+
+  .volume-slider { width: 40px; }
+
+  /* Esconde o ícone de volume em telas muito pequenas */
+  .icon-vol { display: none; }
+}
+
+/* Modo paisagem em mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .intro-title {
+    font-size: 2.2rem;
+  }
+
+  .chapter-content {
+    gap: 0.8rem;
+    padding: 1rem 0;
+  }
+
+  .fim-title {
+    font-size: 2rem;
+  }
+}
+
+/* Preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .intro-content,
+  .fim-content {
+    transition: opacity 0.3s, transform 0s !important;
+    animation-duration: 0.3s !important;
+  }
+}

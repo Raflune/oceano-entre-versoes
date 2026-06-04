@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Oceano Entre Versões</title>
+  <meta name="description" content="Uma experiência psicológica e emocional interativa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       TELA DE ENTRADA
+  ============================================================ -->
+  <section id="intro" class="screen active" aria-label="Tela de introdução">
+    <canvas id="canvas-intro" class="particle-canvas"></canvas>
+
+    <div class="intro-content">
+      <p class="intro-label">uma experiência</p>
+      <h1 class="intro-title">O Oceano<br /><em>Entre Versões</em></h1>
+      <p class="intro-subtitle">
+        Antes de começar, coloque seus fones.<br />
+        O silêncio faz parte da travessia.
+      </p>
+      <button id="btn-start" class="btn-start" aria-label="Iniciar jornada">
+        <span class="btn-text">Iniciar Jornada</span>
+        <span class="btn-line"></span>
+      </button>
+      <p class="intro-warn">A música iniciará automaticamente.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CAPÍTULO 1 — O MENINO
+  ============================================================ -->
+  <section id="cap1" class="screen chapter" data-chapter="1" aria-label="Capítulo 1 — O Menino">
+    <canvas class="particle-canvas" data-canvas="1"></canvas>
+    <div class="chapter-content">
+      <span class="chapter-number">I</span>
+      <h2 class="chapter-title typewriter" data-text="O Menino"></h2>
+      <div class="chapter-body">
+        <p class="line fade-in-line">Havia uma janela com chuva do lado de fora<br />e eu achava que o mundo cabia dentro dela.</p>
+        <p class="line fade-in-line">Cada tarde era uma descoberta que não precisava de nome.</p>
+        <p class="line fade-in-line">Eu não sabia ainda o que era perder.<br />E essa ignorância era uma espécie de graça.</p>
+        <p class="line fade-in-line italic">O futuro era apenas amanhã.</p>
+      </div>
+      <button class="btn-next" data-next="cap2" aria-label="Próximo capítulo">continuar</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CAPÍTULO 2 — O OBSERVADOR
+  ============================================================ -->
+  <section id="cap2" class="screen chapter" data-chapter="2" aria-label="Capítulo 2 — O Observador">
+    <canvas class="particle-canvas" data-canvas="2"></canvas>
+    <div class="chapter-content">
+      <span class="chapter-number">II</span>
+      <h2 class="chapter-title typewriter" data-text="O Observador"></h2>
+      <div class="chapter-body">
+        <p class="line fade-in-line">Aprendi a sentar no fundo das salas<br />e observar as pessoas sem que soubessem.</p>
+        <p class="line fade-in-line">Via como as palavras chegavam antes do pensamento.<br />Como o sorriso às vezes era apenas uma máscara educada.</p>
+        <p class="line fade-in-line">Comecei a preferir o silêncio das bibliotecas<br />ao barulho das reuniões que não diziam nada.</p>
+        <p class="line fade-in-line italic">Sensibilidade tem um custo.<br />Eu ainda não sabia qual era.</p>
+      </div>
+      <button class="btn-next" data-next="cap3" aria-label="Próximo capítulo">continuar</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CAPÍTULO 3 — O FRIO
+  ============================================================ -->
+  <section id="cap3" class="screen chapter" data-chapter="3" aria-label="Capítulo 3 — O Frio">
+    <canvas class="particle-canvas" data-canvas="3"></canvas>
+    <div class="chapter-content">
+      <span class="chapter-number">III</span>
+      <h2 class="chapter-title typewriter" data-text="O Frio"></h2>
+      <div class="chapter-body">
+        <p class="line fade-in-line">Há um tipo de solidão que não tem nome.<br />Ela mora dentro das conversas cheias.</p>
+        <p class="line fade-in-line">Você está presente em todos os lugares<br />e ausente em todos ao mesmo tempo.</p>
+        <p class="line fade-in-line">O distanciamento não foi uma decisão.<br />Foi uma respiração que ficou mais rasa com o tempo.</p>
+        <p class="line fade-in-line italic">Algumas pessoas saíram.<br />Outras nunca chegaram de verdade.</p>
+        <p class="line fade-in-line">E eu aprendi a não confundir presença com proximidade.</p>
+      </div>
+      <button class="btn-next" data-next="cap4" aria-label="Próximo capítulo">continuar</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CAPÍTULO 4 — A MELODIA DA ALMA
+  ============================================================ -->
+  <section id="cap4" class="screen chapter" data-chapter="4" aria-label="Capítulo 4 — A Melodia da Alma">
+    <canvas class="particle-canvas" data-canvas="4"></canvas>
+    <div class="chapter-content">
+      <span class="chapter-number">IV</span>
+      <h2 class="chapter-title typewriter" data-text="A Melodia da Alma"></h2>
+      <div class="chapter-body">
+        <p class="line fade-in-line">Então aconteceu o que às vezes acontece:<br />alguém que entendia sem precisar de explicação.</p>
+        <p class="line fade-in-line">Não era perfeito. Nenhum encontro real é.<br />Mas havia qualquer coisa que soava verdadeira.</p>
+        <p class="line fade-in-line">Como uma música que você ouve pela primeira vez<br />e já sente que sempre conheceu.</p>
+        <p class="line fade-in-line italic">Pertencimento é raro.<br />Quando aparece, o corpo inteiro reconhece.</p>
+      </div>
+      <button class="btn-next" data-next="cap5" aria-label="Próximo capítulo">continuar</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CAPÍTULO 5 — O NAUFRÁGIO
+  ============================================================ -->
+  <section id="cap5" class="screen chapter" data-chapter="5" aria-label="Capítulo 5 — O Naufrágio">
+    <canvas class="particle-canvas" data-canvas="5"></canvas>
+    <div class="chapter-content">
+      <span class="chapter-number">V</span>
+      <h2 class="chapter-title typewriter" data-text="O Naufrágio"></h2>
+      <div class="chapter-body">
+        <p class="line fade-in-line">Existem fins que não parecem fins até muito depois.</p>
+        <p class="line fade-in-line">A última vez que vi era um dia comum.<br />Nenhum de nós sabia que era a última vez.</p>
+        <p class="line fade-in-line">Às vezes me pergunto o que teria sido diferente<br />se soubéssemos.</p>
+        <p class="line fade-in-line italic">Provavelmente nada.<br />Ou talvez tudo.</p>
+        <p class="line fade-in-line">Aprendi que algumas despedidas não têm cerimônia.<br />Elas simplesmente param de acontecer.</p>
+      </div>
+      <button class="btn-next" data-next="cap6" aria-label="Próximo capítulo">continuar</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CAPÍTULO 6 — O RECOMEÇO
+  ============================================================ -->
+  <section id="cap6" class="screen chapter" data-chapter="6" aria-label="Capítulo 6 — O Recomeço">
+    <canvas class="particle-canvas" data-canvas="6"></canvas>
+    <div class="chapter-content">
+      <span class="chapter-number">VI</span>
+      <h2 class="chapter-title typewriter" data-text="O Recomeço"></h2>
+      <div class="chapter-body">
+        <p class="line fade-in-line">Não acordei um dia curado.<br />Isso não é como funciona.</p>
+        <p class="line fade-in-line">Mas fui, lentamente, voltando a me reconhecer<br />nas coisas pequenas que sempre foram minhas.</p>
+        <p class="line fade-in-line">Na chuva pela janela. No café da manhã sozinho.<br />Na música que tocava sem ninguém pedindo.</p>
+        <p class="line fade-in-line italic">Nem tudo foi resolvido.<br />Mas agora existe paz suficiente para continuar.</p>
+        <p class="line fade-in-line">E às vezes isso é exatamente o suficiente.</p>
+      </div>
+      <button class="btn-next" data-next="fim" aria-label="Finalizar experiência">encerrar</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TELA FINAL
+  ============================================================ -->
+  <section id="fim" class="screen" aria-label="Fim da experiência">
+    <canvas id="canvas-fim" class="particle-canvas"></canvas>
+    <div class="fim-content">
+      <p class="fim-small">você chegou ao outro lado</p>
+      <h2 class="fim-title">A travessia<br /><em>terminou.</em></h2>
+      <p class="fim-text">
+        Cada oceano atravessado<br />
+        deixa uma versão diferente de nós<br />
+        na margem oposta.
+      </p>
+      <button id="btn-restart" class="btn-restart" aria-label="Reiniciar experiência">recomeçar a jornada</button>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTROLES DE ÁUDIO
+  ============================================================ -->
+  <div id="audio-controls" class="audio-controls" role="region" aria-label="Controles de áudio">
+    <button id="btn-play-pause" class="audio-btn" aria-label="Pausar música">
+      <!-- Pause icon (shown when playing) -->
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/>
+        <rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/>
+      </svg>
+      <!-- Play icon (shown when paused) -->
+      <svg class="icon-play" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 5.14v14l11-7-11-7z" fill="currentColor"/>
+      </svg>
+    </button>
+    <div class="volume-wrap">
+      <svg class="icon-vol" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor"/>
+        <path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.75" class="volume-slider" aria-label="Volume" />
+    </div>
+  </div>
+
+  <!-- ============================================================
+       INDICADOR DE CAPÍTULO
+  ============================================================ -->
+  <nav id="chapter-nav" class="chapter-nav" aria-label="Progresso da experiência">
+    <span class="nav-dot active" data-target="cap1" aria-label="Capítulo 1"></span>
+    <span class="nav-dot" data-target="cap2" aria-label="Capítulo 2"></span>
+    <span class="nav-dot" data-target="cap3" aria-label="Capítulo 3"></span>
+    <span class="nav-dot" data-target="cap4" aria-label="Capítulo 4"></span>
+    <span class="nav-dot" data-target="cap5" aria-label="Capítulo 5"></span>
+    <span class="nav-dot" data-target="cap6" aria-label="Capítulo 6"></span>
+  </nav>
+
+  <!-- Elemento de áudio oculto -->
+  <audio id="main-audio" loop preload="auto" aria-hidden="true">
+    <source src="assets/audio/trilha.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
